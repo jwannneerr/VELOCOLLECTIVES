@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VELO COLLECTIVE</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial,sans-serif;margin:0;padding:0;}
+body{background:#f6f6f6;color:#111;transition:0.3s;}
+
+/* ===== HEADER ===== */
+header{
+  padding:40px 16px;
+  text-align:center;
+  background:linear-gradient(135deg,#000,#111,#000);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+header::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,.05) 0px,
+      rgba(255,255,255,.05) 2px,
+      transparent 2px,
+      transparent 8px
+    );
+  pointer-events:none;
+}
+header h1{
+  margin:0;
+  font-size:clamp(32px,6vw,56px);
+  letter-spacing:4px;
+  font-weight:900;
+  text-transform:uppercase;
+  background:linear-gradient(90deg,#fff,#aaa,#fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 20px rgba(255,255,255,.25);
+}
+header p{
+  margin-top:10px;
+  font-size:14px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#ccc;
+  opacity:.9;
+}
+
+/* ===== CONTRIBUTORS ===== */
+.contributors{
+  text-align:center;
+  margin:10px 0;
+  font-size:14px;
+  color:#555;
+}
+.contributors span{
+  display:inline-block;
+  margin:0 8px;
+}
+
+/* ===== DARK MODE BUTTON ===== */
+#darkModeToggle{
+  display:block;
+  margin:20px auto;
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:#000;
+  color:#fff;
+  cursor:pointer;
+  transition:0.3s;
+}
+#darkModeToggle:hover{
+  background:#222;
+}
+
+/* ===== SHOP GRID ===== */
+.shop{
+  width:100%;
+  max-width:1200px;
+  margin:20px auto;
+  padding:12px;
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+@media (min-width:600px){.shop{grid-template-columns:repeat(2,1fr);} }
+@media (min-width:900px){.shop{grid-template-columns:repeat(3,1fr);} }
+
+/* ===== PRODUCT CARD ===== */
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:0.3s;
+}
+.prodimg{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:8px;
+  object-fit:cover;
+  aspect-ratio:1/1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.prodimg:hover{
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+.card h3{margin:4px 0;}
+.price{font-weight:700;margin-bottom:8px;}
+.select{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;margin-top:8px;}
+.add{display:block;margin-top:8px;padding:10px;border-radius:10px;border:none;background:#000;color:#fff;text-align:center;text-decoration:none;cursor:pointer;transition:0.3s;}
+.add:hover{background:#222;}
+
+/* ===== CART BAR ===== */
+.cartbar{
+  position:sticky;
+  bottom:0;
+  background:#fff;
+  border-top:1px solid #ddd;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  transition:0.3s;
+}
+.cartbar .items{
+  max-height:200px;
+  overflow-y:auto;
+  width:100%;
+}
+.cartbar .total{
+  font-weight:700;
+}
+.checkout{
+  background:#000;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  text-decoration:none;
+  transition:0.3s;
+}
+.checkout:hover{background:#222;}
+
+/* ===== DARK MODE STYLES ===== */
+.dark-mode{
+  background:#121212;
+  color:#eee;
+}
+.dark-mode .card{
+  background:#1e1e1e;
+  box-shadow:0 8px 20px rgba(0,0,0,.5);
+}
+.dark-mode .select,
+.dark-mode .add,
+.dark-mode .checkout{
+  background:#333;
+  color:#fff;
+  border:1px solid #555;
+}
+.dark-mode .add:hover,
+.dark-mode .checkout:hover{
+  background:#555;
+}
+.dark-mode header p{
+  color:#bbb;
+}
+.dark-mode .contributors{
+  color:#ccc;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>VELO COLLECTIVE</h1>
+  <p>built in motion</p>
+</header>
+
+<!-- CONTRIBUTORS -->
+<div class="contributors">
+  <span>Dionne</span>
+  <span>Hannah</span>
+  <span>Justin</span>
+  <span>Jwan</span>
+  <span>Khyrj</span>
+  <span>Alexa</span>
+  <span>Samantha</span>
+  <span>Seandref</span>
+  <span>Yuanne</span>
+  <span>Zhyrus</span>
+</div>
+
+<!-- MADE BY GROUP 2, GRADE 9 SHAKESPEARE, MEMBERS INCLUDE JWAN LIBAO (LEADER), DIONNE MIRAMONTE, HANNAH GARDOCE, JUSTIN THIO BEN, KHYRJ CIELO, ALEXA SAMSON, SAMANTHA PEQUENA, SEANDREF FRANCISCO, YUANNE ANTOLO, AND ZHYRUS SALVADOR -->
+
+<!-- DARK MODE TOGGLE BUTTON -->
+<button id="darkModeToggle">Toggle Dark Mode</button>
+
+<div class="shop">
+  <!-- All product cards -->
+  <div class="card" data-name="Velocity Jacket" data-price="1200">
+    <img class="prodimg" src="images/hoodie1.jpg" alt="Velocity Jacket" />
+    <h3>Velocity Jacket</h3>
+    <div>Jackets</div>
+    <div class="price">₱1200</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Aero Windbreaker" data-price="1100">
+    <img class="prodimg" src="images/hoodie2.jpg" alt="Aero Windbreaker" />
+    <h3>Aero Windbreaker</h3>
+    <div>Jackets</div>
+    <div class="price">₱1100</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Drift Hoodie" data-price="1000">
+    <img class="prodimg" src="images/hoodie3.jpg" alt="Drift Hoodie" />
+    <h3>Drift Hoodie</h3>
+    <div>Jackets</div>
+    <div class="price">₱1000</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  
+  <!-- Pants -->
+  <div class="card" data-name="Motion Pants" data-price="900">
+    <img class="prodimg" src="images/pants1.jpg" alt="Motion Pants" />
+    <h3>Motion Pants</h3>
+    <div>Pants</div>
+    <div class="price">₱900</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Flow Joggers" data-price="850">
+    <img class="prodimg" src="images/pants2.jpg" alt="Flow Joggers" />
+    <h3>Flow Joggers</h3>
+    <div>Pants</div>
+    <div class="price">₱850</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Trackline Pants" data-price="950">
+    <img class="prodimg" src="images/pants3.jpg" alt="Trackline Pants" />
+    <h3>Trackline Pants</h3>
+    <div>Pants</div>
+    <div class="price">₱950</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Urban Slim Pants" data-price="880">
+    <img class="prodimg" src="images/pants4.jpg" alt="Urban Slim Pants" />
+    <h3>Urban Slim Pants</h3>
+    <div>Pants</div>
+    <div class="price">₱880</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  
+  <!-- T-Shirts -->
+  <div class="card" data-name="Velo Tee" data-price="450">
+    <img class="prodimg" src="images/tshirt1.jpg" alt="Velo Tee" />
+    <h3>Velo Tee</h3>
+    <div>T-Shirts</div>
+    <div class="price">₱450</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Built Tee" data-price="480">
+    <img class="prodimg" src="images/tshirt2.jpg" alt="Built Tee" />
+    <h3>Built Tee</h3>
+    <div>T-Shirts</div>
+    <div class="price">₱480</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Motion Graphic Tee" data-price="500">
+    <img class="prodimg" src="images/tshirt3.jpg" alt="Motion Graphic Tee" />
+    <h3>Motion Graphic Tee</h3>
+    <div>T-Shirts</div>
+    <div class="price">₱500</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  
+  <!-- Polos -->
+  <div class="card" data-name="Velocity Polo" data-price="600">
+    <img class="prodimg" src="images/polo1.jpg" alt="Velocity Polo" />
+    <h3>Velocity Polo</h3>
+    <div>Polos</div>
+    <div class="price">₱600</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Drift Polo" data-price="620">
+    <img class="prodimg" src="images/polo2.jpg" alt="Drift Polo" />
+    <h3>Drift Polo</h3>
+    <div>Polos</div>
+    <div class="price">₱620</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+  <div class="card" data-name="Collective Polo" data-price="650">
+    <img class="prodimg" src="images/polo3.jpg" alt="Collective Polo" />
+    <h3>Collective Polo</h3>
+    <div>Polos</div>
+    <div class="price">₱650</div>
+    <select class="select"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+    <button class="add">Add to Cart</button>
+  </div>
+</div>
+
+<div class="cartbar">
+  <div class="items">Your cart is empty</div>
+  <div class="total">Total: ₱0</div>
+  <div>Contact us: VELOCOLLECTIVES@gmail.com | IG: @VELOCLCTVS</div>
+  <a class="checkout" href="#">Checkout</a>
+</div>
+
+<script>
+// Dark mode toggle
+document.getElementById('darkModeToggle').addEventListener('click', () => {
+  document.body.classList.toggle('dark-mode');
+});
+
+// Cart logic with total price
+let totalPrice = 0;
+const itemsDiv = document.querySelector('.cartbar .items');
+const totalDiv = document.querySelector('.cartbar .total');
+
+document.querySelectorAll('.add').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const card = btn.closest('.card');
+    const name = card.dataset.name;
+    const price = parseInt(card.dataset.price);
+    const qty = prompt(`How many "${name}" do you want?`, "1");
+    if(qty && !isNaN(qty) && qty > 0){
+      const line = document.createElement('div');
+      line.textContent = `${qty} × ${name} - ₱${price} each`;
+      itemsDiv.appendChild(line);
+      totalPrice += price * qty;
+      totalDiv.textContent = `Total: ₱${totalPrice}`;
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+
+
